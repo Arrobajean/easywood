@@ -191,7 +191,7 @@ export const contactFormHandler = functions.https.onRequest(
     }
 
     // Validaciones básicas
-    if (!nombre || !email || !telefono || !mensaje) {
+    if (!nombre || !mensaje || (!email && !telefono)) {
       res.status(400).json({ error: "Faltan campos obligatorios" });
       return;
     }
@@ -201,8 +201,8 @@ export const contactFormHandler = functions.https.onRequest(
       .collection("contactos")
       .add({
         nombre: nombre.trim(),
-        email: email.trim().toLowerCase(),
-        telefono: telefono.trim(),
+        email: (email || "").trim().toLowerCase(),
+        telefono: (telefono || "").trim(),
         tipoReforma: tipoReforma || "",
         presupuesto: presupuesto || "",
         mensaje: mensaje.trim(),

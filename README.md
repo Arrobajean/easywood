@@ -1,57 +1,34 @@
-# Easywood — Sitio web corporativo
+# Easywood
 
-Sitio corporativo de Easywood (reformas y suelos de madera, Madrid) orientado a captacion de leads con SEO local.
+Web de ejemplo de 404studios para empresas que instalan y restauran suelos de madera. La empresa no existe: los trabajos, las opiniones y los datos de contacto son de muestra.
 
-## Que demuestra
+**Demo:** https://easywood.vercel.app · **Ficha:** https://www.404studios.es/casos-de-exito/easywood
 
-- SPA corporativa con captacion de leads: formularios con validacion y honeypot anti-spam.
-- Persistencia de leads en Firestore y envio mediante Firebase Function y EmailJS.
-- SEO por pagina (react-helmet-async, sitemap, robots, schema.org) y animaciones modernas.
+## Qué enseña
+
+- Portada con imagen a sangre y dos caminos: pedir presupuesto o ver trabajos.
+- Trabajos con filtro y ficha propia (zona, metros, días y qué se hizo).
+- Seis servicios con lo que incluye cada uno y un proceso en cinco pasos.
+- Formulario con validación y campo trampa contra el spam.
 
 ## Stack
 
-Vite, React 18, TypeScript, Tailwind CSS + Radix UI, react-router-dom, Framer Motion, GSAP, Lenis, Firebase (Firestore + Functions), EmailJS, Vercel.
+Vite, React 18, TypeScript estricto, Tailwind CSS y React Router. `functions/` y `firestore.rules` guardan la parte de servidor del formulario (Firebase), que la demo no usa.
 
-## Demo
-
-Sin demo publica verificada: el dominio easywood.es no responde a fecha de redaccion (octubre 2026).
-
-## Como ejecutarlo
+## Cómo ejecutarlo
 
 ```bash
 npm install
-cp .env.example .env   # completar los valores reales (ver .env.example)
-npm run dev            # desarrollo local
-npm run build          # build de produccion en dist/
-npm run preview        # servir la build localmente
-npm run lint           # ESLint
+npm run dev      # desarrollo
+npm run build    # tipos + build en dist/
+npm test         # validación del formulario
+npm run lint
 ```
 
-Despliegue en Vercel: Framework Preset Vite, Build Command `npm run build`, Output `dist`, con las variables de `.env.example` configuradas en el proyecto.
+## Adaptarla a un cliente
 
-## Tests
-
-Sin tests automatizados. Verificacion actual: `npm run build` y `npm run lint`.
-
-## Decisiones
-
-- SPA con react-router-dom y rewrites a `/index.html` en `vercel.json`.
-- Firestore como backend ligero de leads, con reglas que solo permiten `create` en `contactos` y `callbacks`.
-- Formularios con validacion en cliente, checkbox de privacidad obligatorio y campo honeypot `website`.
-- EmailJS configurado via `import.meta.env.VITE_EMAILJS_*`, sin claves en el codigo.
-
-## Limitaciones honestas
-
-- Sin tests automatizados.
-- El envio del formulario depende de Firebase y de la Cloud Function `contactFormHandler` (carpeta `functions/`); sin esa configuracion no hay envio real. Si faltan las variables de EmailJS, el codigo usa placeholders (`YOUR_SERVICE_ID`, etc.) y el envio falla.
-- `src/lib/sendLeadEmail.ts` usa credenciales SMTP de ejemplo (placeholders IONOS): no usar sin configurar variables de entorno en la funcion.
-- El script `build` es solo `vite build` (sin typecheck).
-- Sin demo publica verificada.
-
-## Como se construyo
-
-Con honestidad: el repositorio parte de una plantilla de arranque (starter Vite + React + shadcn/ui), importada al inicio del historial (`Initial commit` seguido de `chore: bootstrap from ... template`). Trabajo propio posterior: adaptacion completa a Easywood (contenidos de reformas y tarimas, datos de servicios y proyectos, SEO local para easywood.es, integracion Firebase/EmailJS, formularios con honeypot, reglas de Firestore y optimizaciones movil).
-
-## Licencia
-
-MIT — ver `LICENSE`.
+1. `src/lib/demo.ts`: `IS_DEMO = false`. Desaparece el aviso, los enlaces de contacto funcionan y el formulario envía a la función de Firebase.
+2. `src/data/`: contacto, trabajos y servicios. Las fotos van en `public/images/suelos/`.
+3. `index.html`: quitar `noindex` y poner el dominio en `og:image`.
+4. Cambiar las opiniones de ejemplo de `src/pages/Home.tsx` y el texto de `src/pages/Notice.tsx` por el aviso legal y la política de privacidad del cliente.
+5. Rellenar `.env` con los valores de `.env.example` y desplegar `functions/`.
